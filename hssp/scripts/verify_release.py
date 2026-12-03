@@ -13,11 +13,13 @@ def main():
     ap.add_argument('--data-root', type=Path)
     ap.add_argument('--output', type=Path)
     args = ap.parse_args()
+    if not __debug__:
+        ap.error('Run the verifier with Python assertions enabled')
     root = Path(__file__).resolve().parents[1]
     freeze = json.loads((root / 'manifests/frozen_files.json').read_text(encoding='utf-8'))
     archive = root / 'manifests/membership.jsonl.gz'
     assert hashlib.sha256(archive.read_bytes()).hexdigest() == freeze['membership_sha256'], 'Membership SHA mismatch'
-    expected = {(r['dataset'], int(r['subset_id']), r['split']): r for r in csv.DictReader((root / 'manifests/expected_files_20260815.csv').open(encoding='utf-8'))}
+    expected = {(r['dataset'], int(r['subset_id']), r['split']): r for r in csv.DictReader((root / 'manifests/expected_files.csv').open(encoding='utf-8'))}
     positions = Counter()
     ids = defaultdict(set)
     images = defaultdict(set)
@@ -47,6 +49,10 @@ def main():
             actual = args.data_root / entry['path']
             assert hashlib.sha256(actual.read_bytes()).hexdigest() == entry['sha256'], str(actual)
     tasks = list(csv.DictReader((root / 'manifests/tasks.csv').open(encoding='utf-8')))
+    task_keys = {(r['dataset'], int(r['subset_id']), sp) for r in tasks for sp in ('train', 'test')}
+    assert set(positions) == set(expected) == task_keys
+    assert len(freeze['files']) == len(task_keys) == 80
+    assert sum(positions.values()) == freeze['sample_rows']
     report = {'status': 'PASS', 'verification': 'actual_file_bytes' if args.data_root else 'manifest_internal_consistency',
               'task_units': len(tasks), 'clients': len({r['client_id'] for r in tasks}),
               'sources': len({r['dataset'] for r in tasks}), 'files': len(freeze['files']),

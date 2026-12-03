@@ -33,7 +33,7 @@ def main():
             sha = digest(raw)
             old = expected[(ds, sub, split)]
             matched = sha == old['sha256'] and len(rows) == int(old['row_count'])
-            entry = {'dataset': ds, 'subset_id': sub, 'split': split, 'path': rel, 'sha256': sha, 'row_count': len(rows), 'matches_20260815': matched}
+            entry = {'dataset': ds, 'subset_id': sub, 'split': split, 'path': rel, 'sha256': sha, 'row_count': len(rows), 'matches_expected': matched}
             report['files'].append(entry)
             if not matched:
                 report['mismatches'].append(rel)

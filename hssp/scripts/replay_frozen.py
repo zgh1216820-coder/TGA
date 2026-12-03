@@ -5,6 +5,7 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def digest(row):
@@ -52,11 +53,14 @@ def main():
     if args.check_only:
         print(json.dumps({'status':'PASS', 'files':len(payloads), 'exact_bytes_reconstructable':True, 'raw_download_to_candidates_verified':False}))
         return
-    args.output_root.mkdir(parents=True)
-    for rel, raw in payloads.items():
-        dest = args.output_root / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(raw)
+    args.output_root.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=args.output_root.parent, prefix='.hssp-') as temp:
+        stage = Path(temp) / 'build'
+        for rel, raw in payloads.items():
+            dest = stage / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+        stage.rename(args.output_root)
     print('Frozen record content and order restored. Images must be provided separately. Run verify_release.py for byte identity.')
 
 
