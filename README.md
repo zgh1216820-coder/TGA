@@ -9,7 +9,7 @@ TGA asks which compatible sources should contribute to a receiving client. It se
 - `tga/admission.py`: source selection and weighting functions extracted without changing their bodies from the existing implementation.
 - `examples/admission_demo.py`: a CPU example showing separate cross-size and same-model source pools.
 - `configs/`: the TGA policy settings and DRAKE, HFLB, and HSSP client/task assignments.
-- `hssp/`: source registry, recovered construction tools, frozen split manifests, and evaluation utilities for HSSP.
+- `hssp/`: HSSP source downloads, dataset builder, client assignments and evaluation tools.
 - `analysis/task_deltas.csv`: 116 task-level TGA/FedMosaic comparisons used for the paper visualization.
 
 This release runs the admission example and HSSP verification independently. This is **not a standalone end-to-end training package**. Full VLM training additionally requires the original model/trainer stack, base models, prepared task data, and local adapters. No model weights or source images are included.
@@ -55,23 +55,13 @@ The paper setting uses seed 1, rank 128, four tasks per client, five rounds per 
 
 ## HSSP protocol
 
-HSSP organizes 11 public sources from six professional domains into 40 client-task units:
+[Download and build HSSP](hssp/README.md) · [中文构建说明](hssp/docs/中文构建说明.md) · [Paper experiment split](https://github.com/zgh1216820-coder/TGA/tree/05da3a6ef65ab85ddd7ec0fc70ff2314c791b1b0/hssp)
 
-| Item | Value |
-|---|---:|
-| Clients | 10 (six 1B, four 3B) |
-| Tasks per client | 4 |
-| Open-ended / multiple-choice units | 31 / 9 |
-| Training records | 151,744 |
-| Unique test records | 10,240 |
-
-Validate the bundled metadata without downloading datasets:
+Edge6 assigns 11 sources to 10 clients with four tasks per client. The 40 tasks contain 151,744 training records and share 9,545 distinct test records across 36,464 test positions.
 
 ```bash
 python hssp/scripts/verify_release.py
 ```
-
-For construction, download specifications, frozen-split replay, and saved-prediction scoring, see [the HSSP guide](hssp/README.md). The release includes sample identities and hashes, not question/answer bodies or images. Fresh seeded construction and replay of the historical frozen split are separate operations described there. Respect each source dataset's access terms and license.
 
 ## Evaluation
 

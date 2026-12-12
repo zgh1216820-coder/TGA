@@ -1,90 +1,189 @@
-[
-  {
-    "name": "ChartQA",
-    "source_url": "https://github.com/vis-nlp/ChartQA",
-    "hf_repo_id": null,
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+{
+  "ChartQA": {
+    "repo": "HuggingFaceM4/ChartQA",
+    "revision": "b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5",
+    "files": [
+      "data/train-00000-of-00003-49492f364babfa44.parquet",
+      "data/train-00001-of-00003-7302bae5e425bbc7.parquet",
+      "data/train-00002-of-00003-194c9400785577a2.parquet",
+      "data/val-00000-of-00001-0f11003c77497969.parquet"
+    ],
+    "url": "https://huggingface.co/datasets/HuggingFaceM4/ChartQA/tree/b605b6e08b57faf4359aeb2fe6a3ca595f99b6c5"
   },
-  {
-    "name": "ChemVQA-2K",
-    "source_url": "https://huggingface.co/datasets/chandrabhuma/ChemVQA-2K",
-    "hf_repo_id": "chandrabhuma/ChemVQA-2K",
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "ChemVQA-2K": {
+    "repo": "chandrabhuma/ChemVQA-2K",
+    "revision": "d7b48ebcb3ae54694fa5ec58ab8dbde11ff4d4dd",
+    "files": [
+      "ChemVQA_2K_full.csv",
+      "ChemVQA_2K_images.zip"
+    ],
+    "url": "https://huggingface.co/datasets/chandrabhuma/ChemVQA-2K/tree/d7b48ebcb3ae54694fa5ec58ab8dbde11ff4d4dd"
   },
-  {
-    "name": "DocumentVQA",
-    "source_url": "https://site.docvqa.org/datasets/docvqa",
-    "hf_repo_id": null,
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "DocumentVQA": {
+    "repo": "lmms-lab/DocVQA",
+    "revision": "539088ef8a8ada01ac8e2e6d4e372586748a265e",
+    "files": [
+      "DocVQA/train-00000-of-00012.parquet",
+      "DocVQA/train-00001-of-00012.parquet",
+      "DocVQA/train-00002-of-00012.parquet",
+      "DocVQA/train-00003-of-00012.parquet",
+      "DocVQA/train-00004-of-00012.parquet",
+      "DocVQA/train-00005-of-00012.parquet",
+      "DocVQA/train-00006-of-00012.parquet",
+      "DocVQA/train-00007-of-00012.parquet",
+      "DocVQA/train-00008-of-00012.parquet",
+      "DocVQA/train-00009-of-00012.parquet",
+      "DocVQA/train-00010-of-00012.parquet",
+      "DocVQA/train-00011-of-00012.parquet",
+      "DocVQA/validation-00000-of-00006.parquet",
+      "DocVQA/validation-00002-of-00006.parquet",
+      "DocVQA/validation-00004-of-00006.parquet",
+      "DocVQA/validation-00005-of-00006.parquet"
+    ],
+    "url": "https://huggingface.co/datasets/lmms-lab/DocVQA/tree/539088ef8a8ada01ac8e2e6d4e372586748a265e"
   },
-  {
-    "name": "DrivingVQA",
-    "source_url": "https://huggingface.co/datasets/EPFL-DrivingVQA/DrivingVQA",
-    "hf_repo_id": "EPFL-DrivingVQA/DrivingVQA",
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "DrivingVQA": {
+    "repo": "EPFL-DrivingVQA/DrivingVQA",
+    "revision": "02ce870cfe037b93cc034034cd747a7eecdd455c",
+    "files": [
+      "train.json",
+      "test.json",
+      "images.zip"
+    ],
+    "url": "https://huggingface.co/datasets/EPFL-DrivingVQA/DrivingVQA/tree/02ce870cfe037b93cc034034cd747a7eecdd455c"
   },
-  {
-    "name": "InfoVQA",
-    "source_url": "https://site.docvqa.org/datasets/infographicvqa",
-    "hf_repo_id": null,
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "InfoVQA": {
+    "repo": "lmms-lab/DocVQA",
+    "revision": "539088ef8a8ada01ac8e2e6d4e372586748a265e",
+    "files": [
+      "InfographicVQA/train-00000-of-00024.parquet",
+      "InfographicVQA/train-00001-of-00024.parquet",
+      "InfographicVQA/train-00002-of-00024.parquet",
+      "InfographicVQA/train-00003-of-00024.parquet",
+      "InfographicVQA/train-00004-of-00024.parquet",
+      "InfographicVQA/train-00005-of-00024.parquet",
+      "InfographicVQA/train-00006-of-00024.parquet",
+      "InfographicVQA/train-00007-of-00024.parquet",
+      "InfographicVQA/train-00008-of-00024.parquet",
+      "InfographicVQA/train-00009-of-00024.parquet",
+      "InfographicVQA/train-00010-of-00024.parquet",
+      "InfographicVQA/train-00011-of-00024.parquet",
+      "InfographicVQA/train-00012-of-00024.parquet",
+      "InfographicVQA/train-00013-of-00024.parquet",
+      "InfographicVQA/train-00014-of-00024.parquet",
+      "InfographicVQA/train-00015-of-00024.parquet",
+      "InfographicVQA/train-00016-of-00024.parquet",
+      "InfographicVQA/train-00017-of-00024.parquet",
+      "InfographicVQA/train-00018-of-00024.parquet",
+      "InfographicVQA/train-00019-of-00024.parquet",
+      "InfographicVQA/train-00020-of-00024.parquet",
+      "InfographicVQA/train-00021-of-00024.parquet",
+      "InfographicVQA/train-00022-of-00024.parquet",
+      "InfographicVQA/train-00023-of-00024.parquet",
+      "InfographicVQA/validation-00000-of-00004.parquet",
+      "InfographicVQA/validation-00001-of-00004.parquet",
+      "InfographicVQA/validation-00002-of-00004.parquet"
+    ],
+    "url": "https://huggingface.co/datasets/lmms-lab/DocVQA/tree/539088ef8a8ada01ac8e2e6d4e372586748a265e"
   },
-  {
-    "name": "InspecSafe-V1",
-    "source_url": "https://huggingface.co/datasets/Tetrabot2026/InspecSafe-V1",
-    "hf_repo_id": "Tetrabot2026/InspecSafe-V1",
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "InspecSafe-V1": {
+    "repo": "Tetrabot2026/InspecSafe-V1",
+    "revision": "f3cb7d3e7827c1afc1c5bfd0524257984bba46ab",
+    "files": [
+      "train.tar.gz",
+      "test.tar.gz"
+    ],
+    "url": "https://huggingface.co/datasets/Tetrabot2026/InspecSafe-V1/tree/f3cb7d3e7827c1afc1c5bfd0524257984bba46ab"
   },
-  {
-    "name": "MMAD",
-    "source_url": "https://huggingface.co/datasets/jiang-cc/MMAD",
-    "hf_repo_id": "jiang-cc/MMAD",
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "MMAD": {
+    "repo": "jiang-cc/MMAD",
+    "revision": "c4ed190dcb530f2f673ab293e575ad32054bb3cf",
+    "files": [
+      "metadata.csv",
+      "DS-MVTec.zip",
+      "GoodsAD.zip",
+      "MVTec-LOCO.zip",
+      "VisA.zip"
+    ],
+    "url": "https://huggingface.co/datasets/jiang-cc/MMAD/tree/c4ed190dcb530f2f673ab293e575ad32054bb3cf"
   },
-  {
-    "name": "Traffic-VQA",
-    "source_url": "https://huggingface.co/datasets/YuYu2004/Traffic-VQA",
-    "hf_repo_id": "YuYu2004/Traffic-VQA",
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "Traffic-VQA": {
+    "repo": "YuYu2004/Traffic-VQA",
+    "revision": "615860cbf4b9df03fa8801edbc10892e52ca7a2f",
+    "files": [
+      "train_dataset.json",
+      "test_dataset.json",
+      "total_images/optical/*.png",
+      "total_images/thermal/*.png"
+    ],
+    "url": "https://huggingface.co/datasets/YuYu2004/Traffic-VQA/tree/615860cbf4b9df03fa8801edbc10892e52ca7a2f"
   },
-  {
-    "name": "malaria-microscopy-vqa",
-    "source_url": "https://huggingface.co/datasets/EricPeter/malaria-microscopy-vqa",
-    "hf_repo_id": "EricPeter/malaria-microscopy-vqa",
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "malaria-microscopy-vqa": {
+    "repo": "EricPeter/malaria-microscopy-vqa",
+    "revision": "be88bdc5cf093c034cf91c9b1d23ea26146b5679",
+    "files": [
+      "data/test-00003-of-00005.parquet",
+      "data/train-00000-of-00035.parquet",
+      "data/train-00001-of-00035.parquet",
+      "data/train-00002-of-00035.parquet",
+      "data/train-00003-of-00035.parquet",
+      "data/train-00004-of-00035.parquet",
+      "data/train-00005-of-00035.parquet",
+      "data/train-00006-of-00035.parquet",
+      "data/train-00007-of-00035.parquet",
+      "data/train-00008-of-00035.parquet",
+      "data/train-00009-of-00035.parquet",
+      "data/train-00010-of-00035.parquet",
+      "data/train-00011-of-00035.parquet",
+      "data/train-00012-of-00035.parquet",
+      "data/train-00013-of-00035.parquet",
+      "data/train-00014-of-00035.parquet",
+      "data/train-00015-of-00035.parquet",
+      "data/train-00016-of-00035.parquet",
+      "data/train-00017-of-00035.parquet",
+      "data/train-00018-of-00035.parquet",
+      "data/train-00019-of-00035.parquet",
+      "data/train-00020-of-00035.parquet",
+      "data/train-00021-of-00035.parquet",
+      "data/train-00022-of-00035.parquet",
+      "data/train-00023-of-00035.parquet",
+      "data/train-00024-of-00035.parquet",
+      "data/train-00025-of-00035.parquet",
+      "data/train-00026-of-00035.parquet",
+      "data/train-00027-of-00035.parquet",
+      "data/train-00028-of-00035.parquet",
+      "data/train-00029-of-00035.parquet",
+      "data/train-00030-of-00035.parquet",
+      "data/train-00031-of-00035.parquet",
+      "data/train-00032-of-00035.parquet",
+      "data/train-00033-of-00035.parquet",
+      "data/train-00034-of-00035.parquet",
+      "data/validation-00004-of-00005.parquet"
+    ],
+    "url": "https://huggingface.co/datasets/EricPeter/malaria-microscopy-vqa/tree/be88bdc5cf093c034cf91c9b1d23ea26146b5679"
   },
-  {
-    "name": "path-vqa",
-    "source_url": "https://pathvqachallenge.grand-challenge.org/Data_Info/",
-    "hf_repo_id": null,
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "path-vqa": {
+    "repo": "flaviagiammarino/path-vqa",
+    "revision": "1685832883334b5bb5beaf4e4b333fdeecaa4ad9",
+    "files": [
+      "data/train-00000-of-00007-f2d0e9ef9f022d38.parquet",
+      "data/train-00001-of-00007-47d8e0220bf6c933.parquet",
+      "data/train-00002-of-00007-7fb5037c4c5da7be.parquet",
+      "data/train-00003-of-00007-74b9b7b81cc55f90.parquet",
+      "data/train-00004-of-00007-77eea90af4a55dce.parquet",
+      "data/train-00005-of-00007-5332ec423be520bd.parquet",
+      "data/train-00006-of-00007-637a58c700b604af.parquet",
+      "data/validation-00002-of-00003-9ec816895bd3bc20.parquet"
+    ],
+    "url": "https://huggingface.co/datasets/flaviagiammarino/path-vqa/tree/1685832883334b5bb5beaf4e4b333fdeecaa4ad9"
   },
-  {
-    "name": "vqa-rad",
-    "source_url": "https://osf.io/89kps/",
-    "hf_repo_id": null,
-    "historical_revision": null,
-    "source_record_date": "2026-08-15",
-    "redistribute_raw": false
+  "vqa-rad": {
+    "repo": "flaviagiammarino/vqa-rad",
+    "revision": "bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9",
+    "files": [
+      "data/test-00000-of-00001-e5bc3d208bb4deeb.parquet",
+      "data/train-00000-of-00001-eb8844602202be60.parquet"
+    ],
+    "url": "https://huggingface.co/datasets/flaviagiammarino/vqa-rad/tree/bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9"
   }
-]
+}

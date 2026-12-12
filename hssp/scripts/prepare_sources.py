@@ -1,127 +1,131 @@
-"""Construct the HSSP client shards from normalized assignments or raw sources."""
+"""Assemble the Edge6 federated dataset from pinned sources or a prepared data root."""
+
 import argparse
-import csv
-import hashlib
-import json
-from collections import defaultdict
-from functools import lru_cache
+import shutil
 from pathlib import Path
-from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-
-PACKAGE = Path(__file__).resolve().parents[1]
-
-
-def file_hash(path):
-    digest = hashlib.sha256()
-    with path.open('rb') as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def rows(path):
-    values = json.loads(path.read_bytes())
-    if not isinstance(values, list) or not values:
-        raise ValueError(f'Expected a nonempty record array: {path}')
-    return values
+from edge6 import (
+    INDEX,
+    SCENE,
+    encode,
+    file_list,
+    load_index,
+    read,
+    registry,
+    require,
+    sha,
+    verify_source,
+)
+from source_parsers import convert
 
 
-def test_membership(source, shards):
-    @lru_cache(maxsize=None)
-    def size(name):
-        return (source / name).stat().st_size
-
-    @lru_cache(maxsize=None)
-    def image_hash(name):
-        return file_hash(source / name)
-
-    def signature(row):
-        images = row['image']
-        names = (images,) if isinstance(images, str) else tuple(images)
-        if not names or not all(isinstance(name, str) and name for name in names):
-            raise ValueError('A record must reference at least one image')
-        dialogue = json.dumps(row['conversations'], ensure_ascii=False, sort_keys=True,
-                              separators=(',', ':'), allow_nan=False)
-        return (dialogue, tuple(size(name) for name in names)), names
-
-    tests = {test: [signature(row) for row in rows(source / test)] for _, test in shards}
-    candidates = {key for items in tests.values() for key, names in items}
-    training = defaultdict(set)
-    for train, _ in shards:
-        for row in rows(source / train):
-            key, names = signature(row)
-            if key in candidates:
-                training[key].add(tuple(image_hash(name) for name in names))
-
-    # Sizes screen out impossible matches. Ordered image hashes decide the match.
-    return {test: {i for i, (key, names) in enumerate(items)
-                   if key in training and tuple(image_hash(n) for n in names) in training[key]}
-            for test, items in tests.items()}
+def assign(out, ds, rows, meta, members):
+    pool = {}
+    for row in rows:
+        rid = row["id"]
+        require(rid not in pool, f"Repeated source ID: {rid}")
+        pool[rid] = row
+    selected = file_list(members, ds)
+    require(
+        set(pool) == {i for ids in selected.values() for i in ids},
+        f"Source coverage: {ds}",
+    )
+    for name, ids in selected.items():
+        data = encode([pool[i] for i in ids])
+        require(
+            sha(data) == meta["files"][name]["sha256"],
+            f"Record or order mismatch: {name}",
+        )
+        path = out / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
 
 
-def assemble(source, stage, assignments):
-    shards = [(Path('dataset', ds, 'train', f'dataset-{sub}.json'),
-               Path('dataset', ds, 'test', f'dataset-{sub}.json')) for ds, sub in assignments]
-    excluded = test_membership(source, shards)
-    for train, test in shards:
-        if source != stage:
-            (stage / train).parent.mkdir(parents=True, exist_ok=True)
-            copyfile(source / train, stage / train)
-        (stage / test).parent.mkdir(parents=True, exist_ok=True)
-        if excluded[test]:
-            retained = [r for i, r in enumerate(rows(source / test)) if i not in excluded[test]]
-            if not retained:
-                raise ValueError(f'Empty test task: {test}')
-            (stage / test).write_bytes(json.dumps(retained, ensure_ascii=False, indent=4,
-                                                  allow_nan=False).encode('utf-8'))
-        elif source != stage:
-            copyfile(source / test, stage / test)
+def normalized(source, ds, members):
+    seen = {}
+    for name in file_list(members, ds):
+        for row in read(source / name):
+            rid = row["id"]
+            require(
+                seen.setdefault(rid, row) == row, f"Different records share ID {rid}"
+            )
+    yield from seen.values()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    inputs = parser.add_mutually_exclusive_group(required=True)
-    inputs.add_argument('--data-root', type=Path, help='Root with normalized HSSP shards and images')
-    inputs.add_argument('--raw-root', type=Path, help='Root with source datasets')
-    parser.add_argument('--output-root', type=Path, required=True)
-    parser.add_argument('--seed', type=int, help='Random seed for assignment from raw sources')
-    parser.add_argument('--datasets', nargs='+', help='Source names to convert in raw mode')
-    args = parser.parse_args()
-    output = args.output_root.resolve()
-    source = (args.data_root or args.raw_root).resolve(strict=True)
-    if output.exists() or source == output or (source / 'dataset') in output.parents:
-        parser.error('Choose a new output directory outside the input dataset tree')
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output.parent, prefix='.hssp-') as work:
-        stage = Path(work) / 'build'
-        stage.mkdir()
-        if args.data_root:
-            if args.seed is not None or args.datasets is not None:
-                parser.error('--seed and --datasets apply to raw inputs')
-            with (PACKAGE / 'manifests/tasks.csv').open(encoding='utf-8') as handle:
-                assignments = [(r['dataset'], int(r['subset_id'])) for r in csv.DictReader(handle)]
-            assemble(source, stage, assignments)
-            for entry in json.loads((PACKAGE / 'manifests/frozen_files.json').read_bytes())['files']:
-                if file_hash(stage / entry['path']) != entry['sha256']:
-                    raise ValueError(f"Published assignment differs at {entry['path']}")
-            for dataset in sorted({ds for ds, _ in assignments}):
-                link = stage / 'dataset' / dataset / 'images'
-                link.symlink_to((source / 'dataset' / dataset / 'images').resolve(strict=True),
-                                target_is_directory=True)
+def build(args):
+    meta, members, locations = load_index()
+    raw = args.raw_root is not None
+    source = (args.raw_root or args.data_root).resolve(strict=True)
+    out = args.output_root.resolve()
+    require(
+        source != out
+        and not out.is_relative_to(source)
+        and not source.is_relative_to(out),
+        "Use separate input and output directories",
+    )
+    out.mkdir(parents=True, exist_ok=True)
+    for ds in args.datasets or sorted(locations):
+        target = out / "dataset" / ds
+        if target.exists():
+            verify_source(out, ds, meta, members, pixel_check=args.pixels)
+            print(ds, "verified")
+            continue
+        with TemporaryDirectory(prefix=".hssp-", dir=out) as tmp:
+            stage = Path(tmp)
+            if raw:
+                rows = convert(ds, source, stage, locations[ds])
+            else:
+                rows = normalized(source, ds, members)
+                for name in (
+                    ["images", "optical"] if ds == "Traffic-VQA" else ["images"]
+                ):
+                    src = source / "dataset" / ds / name
+                    link = stage / "dataset" / ds / name
+                    link.parent.mkdir(parents=True, exist_ok=True)
+                    if args.copy_media:
+                        shutil.copytree(src, link)
+                    else:
+                        link.symlink_to(
+                            src.resolve(strict=True), target_is_directory=True
+                        )
+            assign(stage, ds, rows, meta, members)
+            verify_source(stage, ds, meta, members, pixel_check=args.pixels)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (stage / "dataset" / ds).rename(target)
+        print(ds, "ready", flush=True)
+    if all((out / "dataset" / ds).is_dir() for ds in locations):
+        for ds in set(locations) - set(args.datasets or locations):
+            verify_source(out, ds, meta, members, pixel_check=args.pixels)
+        scene = out / SCENE
+        scene.parent.mkdir(parents=True, exist_ok=True)
+        reference = (INDEX / "scenario.json").read_bytes()
+        if scene.exists():
+            require(scene.read_bytes() == reference, "Existing scenario differs")
         else:
-            from source_parsers import DATASET_CONFIG, create_shards
-            names = args.datasets or list(DATASET_CONFIG)
-            if args.seed is None or len(set(names)) != len(names) or set(names) - DATASET_CONFIG.keys():
-                parser.error('Specify --seed and distinct source names from the source registry')
-            create_shards(source, stage, args.seed, names)
-            assemble(stage, stage, [(n, i) for n in names for i in range(DATASET_CONFIG[n]['splits'])])
-            (stage / 'BUILD.json').write_text(json.dumps({'seed': args.seed, 'datasets': names}),
-                                               encoding='utf-8')
-        stage.rename(output)
-    print(f'HSSP shards written to {output}')
+            with scene.open("xb") as f:
+                f.write(reference)
+        print("Scenario:", scene)
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    inputs = p.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--raw-root", type=Path)
+    inputs.add_argument(
+        "--data-root", type=Path, help="Prepared Edge6 root containing dataset/"
+    )
+    p.add_argument("--output-root", type=Path, required=True)
+    p.add_argument("--datasets", nargs="+", choices=sorted(registry()))
+    p.add_argument(
+        "--pixels", action="store_true", help="Also verify decoded RGB pixels"
+    )
+    p.add_argument(
+        "--copy-media",
+        action="store_true",
+        help="Copy prepared images instead of linking",
+    )
+    args = p.parse_args()
+    if args.copy_media and args.raw_root:
+        p.error("--copy-media goes with --data-root")
+    build(args)

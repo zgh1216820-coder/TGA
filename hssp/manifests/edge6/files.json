@@ -1,0 +1,376 @@
+{
+  "scene": "scenarios/HSSP_edge6_llava_llama_1B_3B.json",
+  "files": {
+    "dataset/ChartQA/test/dataset-0.json": {
+      "rows": 1000,
+      "sha256": "6dfe8d2662d5a2c470a96f1ceaae6b6eafbc06d97ef3eb157e03aae42435d7e9"
+    },
+    "dataset/ChartQA/test/dataset-1.json": {
+      "rows": 1000,
+      "sha256": "6dfe8d2662d5a2c470a96f1ceaae6b6eafbc06d97ef3eb157e03aae42435d7e9"
+    },
+    "dataset/ChartQA/test/dataset-2.json": {
+      "rows": 1000,
+      "sha256": "6dfe8d2662d5a2c470a96f1ceaae6b6eafbc06d97ef3eb157e03aae42435d7e9"
+    },
+    "dataset/ChartQA/test/dataset-3.json": {
+      "rows": 1000,
+      "sha256": "6dfe8d2662d5a2c470a96f1ceaae6b6eafbc06d97ef3eb157e03aae42435d7e9"
+    },
+    "dataset/ChartQA/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "a8cf75f96a760737bfa7c17c27574fec808a907ddd22cc1f242bc786b4612f08"
+    },
+    "dataset/ChartQA/train/dataset-1.json": {
+      "rows": 4000,
+      "sha256": "28f6660c9605650bc42b58f7ae5e7de2f50b53eda799dfd8643c46aa6f7adba9"
+    },
+    "dataset/ChartQA/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "e1d80cdf2b39f7569912b756d3b4c73e2feb61d8fbb086edc80f2354e68c75d3"
+    },
+    "dataset/ChartQA/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "ff4543ff762cad83d8f48fc9913c65267ed6ae8a18f3e3c922c00762254be610"
+    },
+    "dataset/ChemVQA-2K/test/dataset-0.json": {
+      "rows": 944,
+      "sha256": "45453059ca2e095485fac7dd51cd2e1f88d094a4f371aa35abf30df3cd4071dc"
+    },
+    "dataset/ChemVQA-2K/test/dataset-1.json": {
+      "rows": 944,
+      "sha256": "45453059ca2e095485fac7dd51cd2e1f88d094a4f371aa35abf30df3cd4071dc"
+    },
+    "dataset/ChemVQA-2K/test/dataset-2.json": {
+      "rows": 944,
+      "sha256": "45453059ca2e095485fac7dd51cd2e1f88d094a4f371aa35abf30df3cd4071dc"
+    },
+    "dataset/ChemVQA-2K/test/dataset-3.json": {
+      "rows": 944,
+      "sha256": "45453059ca2e095485fac7dd51cd2e1f88d094a4f371aa35abf30df3cd4071dc"
+    },
+    "dataset/ChemVQA-2K/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "ce093eda27444b05e8cdb9198bff9be7463d67df136fe6cdd90b8af5de42ec7a"
+    },
+    "dataset/ChemVQA-2K/train/dataset-1.json": {
+      "rows": 3392,
+      "sha256": "24ea8b07d05371d5024ce9efc474e4b541b304e29ab5fc768227146928270ab5"
+    },
+    "dataset/ChemVQA-2K/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "543d94ee092aae2c5270c4d7a2c7574bd3d06c585226cf66f00def3f43c0c255"
+    },
+    "dataset/ChemVQA-2K/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "3bab6e6c94b40200b5fcf16b34e0f789136fcf394cb1d2367d6041455f849f5c"
+    },
+    "dataset/DocumentVQA/test/dataset-0.json": {
+      "rows": 1000,
+      "sha256": "2a6a35d5624bb775272978f915c95c01fee635ce2b56024b882f12c8122534c3"
+    },
+    "dataset/DocumentVQA/test/dataset-1.json": {
+      "rows": 1000,
+      "sha256": "2a6a35d5624bb775272978f915c95c01fee635ce2b56024b882f12c8122534c3"
+    },
+    "dataset/DocumentVQA/test/dataset-2.json": {
+      "rows": 1000,
+      "sha256": "2a6a35d5624bb775272978f915c95c01fee635ce2b56024b882f12c8122534c3"
+    },
+    "dataset/DocumentVQA/test/dataset-3.json": {
+      "rows": 1000,
+      "sha256": "2a6a35d5624bb775272978f915c95c01fee635ce2b56024b882f12c8122534c3"
+    },
+    "dataset/DocumentVQA/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "56c639e8baf7b3bc74605d84558bca8898a72d0686bcc8f5ab6b95661a3e392e"
+    },
+    "dataset/DocumentVQA/train/dataset-1.json": {
+      "rows": 4000,
+      "sha256": "5dd84aa4c974b2fdceff1e11742f77f186b11b18d0c769d1476e48a9f64c77bc"
+    },
+    "dataset/DocumentVQA/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "95a590bfdfd0bb3d0bef67cef6ca00029d784badeb6dbb097bae20808603eecb"
+    },
+    "dataset/DocumentVQA/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "d97f0baf9dce84a4d062bc52c64513326cd36a4b02e0d5122201f2579b2545aa"
+    },
+    "dataset/DrivingVQA/test/dataset-0.json": {
+      "rows": 789,
+      "sha256": "dfb6283b4f66a35ab1ec3a109e0082ae4da4821b6ca744b663ca756fe0718498"
+    },
+    "dataset/DrivingVQA/train/dataset-0.json": {
+      "rows": 3142,
+      "sha256": "ecfb68e2f332a8479c5efd03a3c4cbdef0e3c5f6a87b2936b307f4d80ee56de7"
+    },
+    "dataset/InfoVQA/test/dataset-0.json": {
+      "rows": 1000,
+      "sha256": "bd44dfc6224e005462452399b6e844046df8edbc94fe8fba3f161994f6927738"
+    },
+    "dataset/InfoVQA/test/dataset-1.json": {
+      "rows": 1000,
+      "sha256": "bd44dfc6224e005462452399b6e844046df8edbc94fe8fba3f161994f6927738"
+    },
+    "dataset/InfoVQA/test/dataset-2.json": {
+      "rows": 1000,
+      "sha256": "bd44dfc6224e005462452399b6e844046df8edbc94fe8fba3f161994f6927738"
+    },
+    "dataset/InfoVQA/test/dataset-3.json": {
+      "rows": 1000,
+      "sha256": "bd44dfc6224e005462452399b6e844046df8edbc94fe8fba3f161994f6927738"
+    },
+    "dataset/InfoVQA/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "65dcbe54392a8450922ac433a8d991aeac4c45cdcee59302c406919e0555e17d"
+    },
+    "dataset/InfoVQA/train/dataset-1.json": {
+      "rows": 4000,
+      "sha256": "05a309a6dc40e216f155d6ee0fba9f89c04781230f11e01f9c9e51bd0646b5d6"
+    },
+    "dataset/InfoVQA/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "0cf7c5aa1cee5290d637f18d98a583c56864fc27ec913314062baaa7c526af97"
+    },
+    "dataset/InfoVQA/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "e63a222ec51905311bc25506724f09abf3f264ba64c3c0ff08b118a4c8f122a0"
+    },
+    "dataset/InspecSafe-V1/test/dataset-0.json": {
+      "rows": 998,
+      "sha256": "4c3970f2ebd280cb0f566501c101f08d5d0a59ee46ce81175be78a95c689771d"
+    },
+    "dataset/InspecSafe-V1/test/dataset-1.json": {
+      "rows": 998,
+      "sha256": "4c3970f2ebd280cb0f566501c101f08d5d0a59ee46ce81175be78a95c689771d"
+    },
+    "dataset/InspecSafe-V1/train/dataset-0.json": {
+      "rows": 500,
+      "sha256": "5fb7a054f6fdf0aec98270b16741088511118ac196bbfb444725ab52e01af077"
+    },
+    "dataset/InspecSafe-V1/train/dataset-1.json": {
+      "rows": 3263,
+      "sha256": "0359733aa3a37d0927ae5d772979223fcc08b4df3a9d9736a924409aa4c4c735"
+    },
+    "dataset/MMAD/test/dataset-0.json": {
+      "rows": 1000,
+      "sha256": "b7686671d0bdf02377f90234c920b50e68685f7710f73ed45f6b47fefa770cda"
+    },
+    "dataset/MMAD/test/dataset-1.json": {
+      "rows": 1000,
+      "sha256": "b7686671d0bdf02377f90234c920b50e68685f7710f73ed45f6b47fefa770cda"
+    },
+    "dataset/MMAD/test/dataset-2.json": {
+      "rows": 1000,
+      "sha256": "b7686671d0bdf02377f90234c920b50e68685f7710f73ed45f6b47fefa770cda"
+    },
+    "dataset/MMAD/test/dataset-3.json": {
+      "rows": 1000,
+      "sha256": "b7686671d0bdf02377f90234c920b50e68685f7710f73ed45f6b47fefa770cda"
+    },
+    "dataset/MMAD/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "130118f5839cc0a73b77f33de82338f182952c295d65db56bcee641ec4fdf9cd"
+    },
+    "dataset/MMAD/train/dataset-1.json": {
+      "rows": 4000,
+      "sha256": "dd95e11878f034097e15e3dc2b4a47bfd96e12190307b69dc4a40fdaa6f49283"
+    },
+    "dataset/MMAD/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "fd03e8b7c5ccb9d2d114c9009034817ef53d681d6da5ec2d5e3e96674ff84bc7"
+    },
+    "dataset/MMAD/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "9efde48758825ce927f581a3445b1dcb7eb14366ddc3f80d0d1ebd6144e5ac5a"
+    },
+    "dataset/Traffic-VQA/test/dataset-0.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/test/dataset-1.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/test/dataset-2.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/test/dataset-3.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/test/dataset-4.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/test/dataset-5.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/test/dataset-6.json": {
+      "rows": 1000,
+      "sha256": "0ed13656b1f96787cf939f009536d43c2ccdb4df0dbd43b7530a3857347643b0"
+    },
+    "dataset/Traffic-VQA/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "c7e1f83e33ad8fe8f52ede3b2fc9279c4d4849f04bf7f45b0caa85d4845a5e33"
+    },
+    "dataset/Traffic-VQA/train/dataset-1.json": {
+      "rows": 4000,
+      "sha256": "f641dd91dbb95f11b84458da551b25962bf7af5f950dc29068253d4e64840d77"
+    },
+    "dataset/Traffic-VQA/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "e620e2a77eb2f1f154c620ff2bda2b558c2498d273ff0a4cb3ee4af75697cd5b"
+    },
+    "dataset/Traffic-VQA/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "643556bb14393a9054e35dcb62b87eb1ed0929bda2c98fef20f184031f92fd93"
+    },
+    "dataset/Traffic-VQA/train/dataset-4.json": {
+      "rows": 4000,
+      "sha256": "ae88e1e5cb38e491d30be18e51e1b9b06fa4d09998e2fb8bdf869024aa4caa8d"
+    },
+    "dataset/Traffic-VQA/train/dataset-5.json": {
+      "rows": 4000,
+      "sha256": "5689bd655ba33aee2f4f7adcad36d433979c5b0ac3f4a4deb5065e814981abec"
+    },
+    "dataset/Traffic-VQA/train/dataset-6.json": {
+      "rows": 4000,
+      "sha256": "dc2227dd2118ac8f75af05de6d487c2bf2b9cd42fd1907025dd25149decbf37c"
+    },
+    "dataset/malaria-microscopy-vqa/test/dataset-0.json": {
+      "rows": 363,
+      "sha256": "9d33c3287ae0d30f03de92163f9445d1a25658bbe8ee10a933f725fea2195350"
+    },
+    "dataset/malaria-microscopy-vqa/test/dataset-1.json": {
+      "rows": 363,
+      "sha256": "9d33c3287ae0d30f03de92163f9445d1a25658bbe8ee10a933f725fea2195350"
+    },
+    "dataset/malaria-microscopy-vqa/test/dataset-2.json": {
+      "rows": 363,
+      "sha256": "9d33c3287ae0d30f03de92163f9445d1a25658bbe8ee10a933f725fea2195350"
+    },
+    "dataset/malaria-microscopy-vqa/test/dataset-3.json": {
+      "rows": 363,
+      "sha256": "9d33c3287ae0d30f03de92163f9445d1a25658bbe8ee10a933f725fea2195350"
+    },
+    "dataset/malaria-microscopy-vqa/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "ba8a7c3a4403c81506a93fb725694a02425d2adec430d0071400e093e8df02b8"
+    },
+    "dataset/malaria-microscopy-vqa/train/dataset-1.json": {
+      "rows": 4000,
+      "sha256": "a1f3e45bfed31bf6e05b8967ff84af8ceb3743d60a8ae28a1221eb45997f46b3"
+    },
+    "dataset/malaria-microscopy-vqa/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "0f89543b2ab2f9db6fe592f4e427461d5bd0768ea6967fe78c2e17eab944a7fb"
+    },
+    "dataset/malaria-microscopy-vqa/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "d00b838c8c0a27a1431a1041c9c66310ff51c66196690c8b3bfda9584bfb6ab5"
+    },
+    "dataset/path-vqa/test/dataset-0.json": {
+      "rows": 1000,
+      "sha256": "7a85ed27a7bd9111a74b9e677593ac33a906ad2f6ec5a722de246d5505c7be5e"
+    },
+    "dataset/path-vqa/test/dataset-1.json": {
+      "rows": 1000,
+      "sha256": "7a85ed27a7bd9111a74b9e677593ac33a906ad2f6ec5a722de246d5505c7be5e"
+    },
+    "dataset/path-vqa/test/dataset-2.json": {
+      "rows": 1000,
+      "sha256": "7a85ed27a7bd9111a74b9e677593ac33a906ad2f6ec5a722de246d5505c7be5e"
+    },
+    "dataset/path-vqa/test/dataset-3.json": {
+      "rows": 1000,
+      "sha256": "7a85ed27a7bd9111a74b9e677593ac33a906ad2f6ec5a722de246d5505c7be5e"
+    },
+    "dataset/path-vqa/test/dataset-4.json": {
+      "rows": 1000,
+      "sha256": "7a85ed27a7bd9111a74b9e677593ac33a906ad2f6ec5a722de246d5505c7be5e"
+    },
+    "dataset/path-vqa/train/dataset-0.json": {
+      "rows": 4000,
+      "sha256": "b392623757eb343b4fe43d1c23372a29b6d7f1a97368b1dbce8d81c03eff2267"
+    },
+    "dataset/path-vqa/train/dataset-1.json": {
+      "rows": 3654,
+      "sha256": "6a134f69b2d6678199e0c32c8574bfc08f8769fe70fd178429a9398beb2682ad"
+    },
+    "dataset/path-vqa/train/dataset-2.json": {
+      "rows": 4000,
+      "sha256": "84b3fe38843a53b27214246b42bec16f23b3872d0d9214ff726157f440e8036b"
+    },
+    "dataset/path-vqa/train/dataset-3.json": {
+      "rows": 4000,
+      "sha256": "5dff840be01855b60841681617a929ea8e1142101740990a4b06b7598478c7e3"
+    },
+    "dataset/path-vqa/train/dataset-4.json": {
+      "rows": 4000,
+      "sha256": "f7d24f5a3f35815fe9fc572e8f49e1b30082f267ab6f347bd9d88abb8e76df49"
+    },
+    "dataset/vqa-rad/test/dataset-0.json": {
+      "rows": 451,
+      "sha256": "2024324a2c7cb2a701b4d412f9503e4fc76865cc21cf3d820f2a06e746c1448b"
+    },
+    "dataset/vqa-rad/train/dataset-0.json": {
+      "rows": 1793,
+      "sha256": "2e72d3c9291005d1f585f4643f0a715aa953a69a286f06d52c356e47f5badef6"
+    }
+  },
+  "media": {
+    "ChartQA": {
+      "images": 17000,
+      "sha256": "2834cc85b212a7d9854c3ae270fc0cbb24e2fe24514885c2fc9de331ae6c9d12"
+    },
+    "ChemVQA-2K": {
+      "images": 16336,
+      "sha256": "b983fb8aa8fade5e4101ed1d83cef2d453e1f2f967267dcc5ccd342776e3ffd7"
+    },
+    "DocumentVQA": {
+      "images": 17000,
+      "sha256": "4d62a19cb28aaedba801afe4f10f4113002b6e4b445fed60ddf4ffb5569cc35f"
+    },
+    "DrivingVQA": {
+      "images": 3931,
+      "sha256": "48ddc67c3fcdc942396ae7584079788cf968655a7f6c9307685547617a2cf696"
+    },
+    "InfoVQA": {
+      "images": 17000,
+      "sha256": "d69db7d17de9a18a4d99eee87de5061b662d6eaa5de967fd97238e9a7072b475"
+    },
+    "InspecSafe-V1": {
+      "images": 4761,
+      "sha256": "853ed5f9814ac3a7b6131c93846ffcf227ec6d729cabd8af9839bacd4238045d"
+    },
+    "MMAD": {
+      "images": 17000,
+      "sha256": "b09b3812a46e25d98809eb19766de6a55006d49fcf5dcc87915870c0b61b4914"
+    },
+    "Traffic-VQA": {
+      "images": 36130,
+      "sha256": "669adb2feb04b6438f61e3174ac1c841c4fefa8abc2949a047dbf1ade0ef3b7c"
+    },
+    "malaria-microscopy-vqa": {
+      "images": 16363,
+      "sha256": "574fe86a1d3d96776783e40f1083d460c13e40af31f7007fc34e3b884ae97171"
+    },
+    "path-vqa": {
+      "images": 20654,
+      "sha256": "3b6bcabd5e78f7224096c024a9c3dd444b804264719e9e396aaafce2c9835236"
+    },
+    "vqa-rad": {
+      "images": 2244,
+      "sha256": "fd3d8c1d93107b1f2a83e15c305107e3f8ac52d3133e20df5c8106f5dca51486"
+    }
+  },
+  "index": {
+    "locators.json.gz": "e5b0ca5a863650546ea822602dd82ddc46403daad953d79d9db1e188af1e3431",
+    "membership.json.gz": "c78a58f04ec97c7aac2b3565192acaffca0225f6a76606f40f37c2f8b9930007",
+    "scenario.json": "96c0afa6ef3902b8581c941866e23575f79627ed54f62cf7fe7021069c0742cf"
+  }
+}

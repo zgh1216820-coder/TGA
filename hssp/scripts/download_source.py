@@ -1,29 +1,39 @@
-"""按明确的Hugging Face提交下载单个来源；不会把当前版本冒充历史版本。"""
+"""Download the upstream files used by HSSP."""
+
 import argparse
-import json
-import re
 from pathlib import Path
+
+from edge6 import registry
 
 
 def main():
-    from huggingface_hub import snapshot_download
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--source', required=True)
-    ap.add_argument('--revision', required=True, help='Full 40-character commit SHA')
-    ap.add_argument('--raw-root', type=Path, required=True)
-    args = ap.parse_args()
-    if not re.fullmatch('[0-9a-f]{40}', args.revision):
-        raise ValueError('Use a pinned commit SHA, not main')
-    registry = json.loads((Path(__file__).resolve().parents[1] / 'configs/sources.json').read_text(encoding='utf-8'))
-    source = next(r for r in registry if r['name'] == args.source)
-    if not source['hf_repo_id']:
-        raise ValueError('No verified Hugging Face ID recorded; use the source URL')
-    dest = args.raw_root / args.source
-    if dest.exists():
-        raise FileExistsError(dest)
-    snapshot_download(repo_id=source['hf_repo_id'], repo_type='dataset', revision=args.revision, local_dir=str(dest))
-    (dest / 'HSSP_DOWNLOAD.json').write_text(json.dumps({'repo_id': source['hf_repo_id'], 'revision': args.revision, 'historical_revision_verified': False}, indent=2), encoding='utf-8')
+    sources = registry()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--raw-root", type=Path, default=Path("raw"))
+    p.add_argument("--source", choices=sorted(sources), action="append")
+    p.add_argument(
+        "--list", action="store_true", help="Print repositories and revisions only"
+    )
+    p.add_argument("--workers", type=int, default=4)
+    args = p.parse_args()
+    if args.workers < 1:
+        p.error("--workers must be positive")
+    for ds in args.source or sorted(sources):
+        spec = sources[ds]
+        print(ds, spec["url"], flush=True)
+        if args.list:
+            continue
+        from huggingface_hub import snapshot_download
+
+        snapshot_download(
+            repo_id=spec["repo"],
+            repo_type="dataset",
+            revision=spec["revision"],
+            allow_patterns=spec["files"],
+            local_dir=args.raw_root / ds,
+            max_workers=args.workers,
+        )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
