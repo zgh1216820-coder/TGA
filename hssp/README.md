@@ -4,16 +4,18 @@
 
 HSSP Edge6 organizes 11 visual question answering datasets from six domains into 10 client streams. Each client follows four tasks for five communication rounds each. Clients 0–5 use a 1B model and clients 6–9 use a 3B model.
 
-| Edge6 | Count |
-| --- | ---: |
-| Open-ended / choice tasks | 31 / 9 |
-| Training records | 151,744 |
-| Distinct test records | 9,545 |
-| Test positions across 40 tasks | 36,464 |
+## Data splits
 
-Tasks from the same source share a test pool. Each training record belongs to one client task. Record identity is the source name plus the record ID.
+| Use | Training records | Distinct tests | Test positions | Manifest |
+| --- | ---: | ---: | ---: | --- |
+| Paper results | 151,744 | 10,240 | 39,240 | [IDs](manifests/paper/membership.json.gz) · [Checksums](manifests/paper/expected_files.csv) |
+| Edge6 build | 151,744 | 9,545 | 36,464 | [IDs](manifests/edge6/membership.json.gz) · [Checksums](manifests/expected_files.csv) |
 
-## Build the dataset
+The 40 tasks include 31 open-ended and nine choice tasks. Each training record belongs to one task. Tasks from the same source share a test pool, so each test record can occupy several positions in the schedule.
+
+Use the paper manifest to check the reported scores. Each compressed JSON file maps an annotation path to ordered record IDs. Each CSV gives the record count and SHA-256 digest of each annotation file.
+
+## Build Edge6
 
 Use Python 3.10 or later. Run these commands from the repository root. The first check uses only the Python standard library.
 
@@ -42,5 +44,3 @@ You can continue with the full commands in the same directories. The builder ver
 ## Evaluation
 
 Self covers the four tasks of each receiving client. Others covers the remaining 36. Report the mean task score within each group. Choice answers use exact option-set accuracy. Open answers use token-set F1 with the receiver's tokenizer. See [scoring details](docs/CONSTRUCTION.md#scoring).
-
-[Paper experiment split](https://github.com/zgh1216820-coder/TGA/tree/05da3a6ef65ab85ddd7ec0fc70ff2314c791b1b0/hssp) · 151,744 training records and 39,240 test positions. Use the matching split for comparisons with the paper tables.

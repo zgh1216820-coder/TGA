@@ -55,9 +55,9 @@ The paper setting uses seed 1, rank 128, four tasks per client, five rounds per 
 
 ## HSSP protocol
 
-[Download and build HSSP](hssp/README.md) · [中文构建说明](hssp/docs/中文构建说明.md) · [Paper experiment split](https://github.com/zgh1216820-coder/TGA/tree/05da3a6ef65ab85ddd7ec0fc70ff2314c791b1b0/hssp)
+[HSSP data and splits](hssp/README.md) · [中文构建说明](hssp/docs/中文构建说明.md) · [Client tasks](hssp/manifests/tasks.csv)
 
-Edge6 assigns 11 sources to 10 clients with four tasks per client. The 40 tasks contain 151,744 training records and share 9,545 distinct test records across 36,464 test positions.
+HSSP assigns four tasks to each of ten clients across 11 sources. The [paper manifest](hssp/manifests/paper/expected_files.csv) identifies the data used for the reported scores. The following command verifies the Edge6 build manifest.
 
 ```bash
 python hssp/scripts/verify_release.py

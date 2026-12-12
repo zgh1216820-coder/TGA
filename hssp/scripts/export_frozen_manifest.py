@@ -1,4 +1,4 @@
-"""只读导出已冻结数据的编号、顺序与哈希，不复制图像和问答文本。"""
+"""导出样本 ID、顺序和校验值，并检查图片路径。"""
 
 import argparse
 import csv
@@ -34,7 +34,6 @@ def main():
         }
     )
     report = {"files": [], "mismatches": [], "sample_rows": 0, "missing_images": 0}
-    # 清单保存样本位置及内容摘要；不会把原始问答和机器绝对路径写入发布物。
     with gzip.open(args.output / "membership.jsonl.gz", "wt", encoding="utf-8") as out:
         for ds, sub, split in keys:
             rel = f"dataset/{ds}/{split}/dataset-{sub}.json"
@@ -42,8 +41,8 @@ def main():
             raw = path.read_bytes()
             rows = json.loads(raw)
             sha = digest(raw)
-            old = expected[(ds, sub, split)]
-            matched = sha == old["sha256"] and len(rows) == int(old["row_count"])
+            reference = expected[(ds, sub, split)]
+            matched = sha == reference["sha256"] and len(rows) == int(reference["row_count"])
             entry = {
                 "dataset": ds,
                 "subset_id": sub,
